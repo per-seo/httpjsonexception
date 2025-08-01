@@ -32,6 +32,7 @@ final class HttpExceptionMiddleware implements MiddlewareInterface
             $statusCode = $httpException->getCode();
             $response = $this->responseFactory->createResponse()->withStatus($statusCode);
 			$data = [
+                "code" => "404",
 				"message" => "Resource Not Found"
 			];
 			$response->getBody()->write(json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
